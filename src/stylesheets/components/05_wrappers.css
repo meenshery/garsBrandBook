@@ -1,0 +1,43 @@
+.W_BrandSiteNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-12);
+
+  width: var(--brand-nav-width);
+  max-width: 100%;
+  min-height: var(--brand-nav-height);
+  padding: 0 var(--space-20);
+
+  border-radius: var(--radius-pill);
+  background: var(--color-background-card-default);
+}
+
+.W_BrandBookContent {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.W_BrandBookNav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-20);
+  width: 100%;
+}
+
+.W_BrandCoverBurst {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.W_BrandPageContent {
+  width: 100%;
+  max-width: var(--brand-content-width);
+  margin: 0 auto;
+}

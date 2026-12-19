@@ -1,0 +1,14 @@
+.C_BrandHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-20);
+  width: 100%;
+}
+
+.C_BrandBookRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-20);
+}

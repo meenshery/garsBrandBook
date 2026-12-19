@@ -1,0 +1,38 @@
+@media (max-width: 1024px) {
+  :root {
+    --brand-pill-height: 76px;
+    --brand-pill-padding-x: 28px;
+    --brand-pill-gap: 16px;
+    --brand-pill-font-size: 36px;
+    --brand-pill-line-height: 42px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --brand-pill-height: 56px;
+    --brand-pill-padding-x: 20px;
+    --brand-pill-gap: 12px;
+    --brand-pill-font-size: 24px;
+    --brand-pill-line-height: 28px;
+    --brand-icon-size: 20px;
+  }
+
+  .C_BrandHeader {
+    flex-wrap: wrap;
+  }
+
+  .W_BrandSiteNav {
+    width: 100%;
+  }
+
+  .C_BrandBookRow,
+  .W_BrandBookNav {
+    gap: var(--space-12);
+  }
+
+  .A_Heading--h3 {
+    font-size: 32px;
+    line-height: 36px;
+  }
+}

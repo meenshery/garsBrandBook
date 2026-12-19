@@ -1,11 +1,1 @@
-body.page {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  & > div,
-  & > a {
-    margin: 10px 0;
-  }
-}
+@import './common.css';
