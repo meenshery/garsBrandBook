@@ -19,9 +19,17 @@ function shuffle(items) {
 }
 
 export function initializeCoverBurst() {
-  const layer = document.querySelector('.W_BrandCoverBurst')
+  const backgroundLayer = document.querySelector('.W_BrandCoverBurst')
 
-  if (!layer || !covers.length) return
+  if (!backgroundLayer || !covers.length) return
+
+  const foregroundLayer = document.createElement('div')
+
+  foregroundLayer.className = 'W_BrandCoverBurst'
+  foregroundLayer.style.zIndex = '1'
+  foregroundLayer.setAttribute('aria-hidden', 'true')
+
+  backgroundLayer.after(foregroundLayer)
 
   const stickers = []
 
@@ -38,7 +46,7 @@ export function initializeCoverBurst() {
     }
   }
 
-  function burst(button) {
+  function burst(button, layer) {
     if (motion.matches) return
 
     const rect = button.getBoundingClientRect()
@@ -110,9 +118,11 @@ export function initializeCoverBurst() {
       })
   }
 
-  document.querySelectorAll('[data-cover-burst]').forEach((button) => {
+  document.querySelectorAll('[data-cover-burst]').forEach((button, index) => {
     button.addEventListener('click', () => {
-      burst(button)
+      const layer = index === 1 ? foregroundLayer : backgroundLayer
+
+      burst(button, layer)
     })
   })
 }

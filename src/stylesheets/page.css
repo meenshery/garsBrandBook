@@ -1,1 +1,137 @@
-@import './common.css';
+/* Internal pages */
+
+.S_BrandPage {
+  padding: 0;
+}
+
+/* Header */
+
+.S_BrandPage > .C_BrandHeader {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-20) var(--space-20) 0;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Back button */
+
+.S_BrandPage .A_BrandBack {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  background: var(--color-background-card-default);
+  transform: none;
+  transition: none;
+}
+
+.S_BrandPage .A_BrandBack:hover {
+  color: var(--color-text-accent-hover);
+}
+
+.S_BrandPage .A_BrandBack:active {
+  color: var(--color-text-accent-active, #cb43fd);
+}
+
+.S_BrandPage .A_BrandBack:focus-visible {
+  outline: 2px solid var(--color-text-accent-hover);
+  outline-offset: 4px;
+}
+
+/* Back icon */
+
+.S_BrandPage .Q_BrandBackIcon {
+  --back-icon: url('../images/arrow-back.svg');
+
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin: 0;
+  border: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--back-icon) center / contain no-repeat;
+  mask: var(--back-icon) center / contain no-repeat;
+  transform: none;
+  filter: none;
+}
+
+/* Page content */
+
+.W_BrandPageContent {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--space-40);
+  width: calc(100% - 40px);
+  max-width: var(--brand-content-width);
+  margin: 0 auto;
+  padding-bottom: 160px;
+  color: var(--color-white);
+}
+
+/* Definition list */
+
+.C_BrandDefinitionList {
+  width: 100%;
+  margin: 0;
+}
+
+.M_BrandDefinition {
+  display: grid;
+  grid-template-columns: minmax(0, 236px) minmax(0, 470px);
+  gap: var(--space-20);
+  align-items: start;
+  padding: var(--space-20) 0;
+  border-top: 1px solid var(--color-text-secondary);
+}
+
+.W_BrandDefinitionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  margin: 0;
+}
+
+.W_BrandDefinitionContent p {
+  margin: 0;
+}
+
+.C_BrandTextList {
+  margin: 0;
+  padding-left: 24px;
+  list-style: disc;
+}
+
+/* Adaptive */
+
+@media (max-width: 760px) {
+  .W_BrandPageContent {
+    padding-bottom: 80px;
+  }
+
+  .M_BrandDefinition {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .W_BrandPageContent {
+    gap: var(--space-24);
+  }
+
+  .M_BrandDefinition {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+}

@@ -12,3 +12,19 @@
   align-items: center;
   gap: var(--space-20);
 }
+
+/* Brandbook — Colors */
+
+.C_BrandColorDescription {
+  border-bottom: 1px solid var(--color-text-secondary);
+}
+
+.C_BrandColorDescription .M_BrandDefinition {
+  padding-block: var(--space-32);
+}
+
+.C_BrandColorGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}

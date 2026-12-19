@@ -36,3 +36,9 @@
     line-height: 36px;
   }
 }
+
+@media (max-width: 760px) {
+  .W_BrandPageContent--colors {
+    padding-bottom: 80px;
+  }
+}

@@ -5,15 +5,61 @@ const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 const path = require('path')
 
 const sections = [
-  { slug: 'brand-platform', title: 'Бренд-платформа', icon: 'web' },
-  { slug: 'typography', title: 'Типографика', icon: 'circle' },
-  { slug: 'colors', title: 'Цвета', icon: 'star' },
-  { slug: 'composition', title: 'Композиция', icon: 'set' },
-  { slug: 'animation', title: 'Анимация', icon: 'thunder' },
-  { slug: 'motion', title: 'Моушн', icon: 'search' },
-  { slug: 'effects', title: 'Эффекты', icon: 'heart' },
-  { slug: 'merch', title: 'Мерч', icon: 'eye' }
+  {
+    slug: 'brand-platform',
+    title: 'Бренд-платформа',
+    icon: 'web',
+    content: true
+  },
+  {
+    slug: 'typography',
+    title: 'Типографика',
+    icon: 'circle',
+    content: true
+  },
+  {
+    slug: 'colors',
+    title: 'Цвета',
+    icon: 'star',
+    content: true
+  },
+  {
+    slug: 'composition',
+    title: 'Композиция',
+    icon: 'set'
+  },
+  {
+    slug: 'animation',
+    title: 'Анимация',
+    icon: 'thunder'
+  },
+  {
+    slug: 'motion',
+    title: 'Моушн',
+    icon: 'search'
+  },
+  {
+    slug: 'effects',
+    title: 'Эффекты',
+    icon: 'heart'
+  },
+  {
+    slug: 'merch',
+    title: 'Мерч',
+    icon: 'eye'
+  }
 ]
+
+const pageNames = sections.map((section) => `pages/${section.slug}.html`)
+
+const footerPath = path.resolve(__dirname, 'src/partials/footer.html')
+
+const contentPages = sections
+  .filter((section) => section.content)
+  .map((section) => ({
+    filename: `pages/${section.slug}.html`,
+    path: path.resolve(__dirname, `src/pages/${section.slug}.html`)
+  }))
 
 module.exports = {
   entry: {
@@ -61,6 +107,13 @@ module.exports = {
         generator: {
           filename: 'fonts/[hash][ext][query]'
         }
+      },
+      {
+        test: /\.pdf$/i,
+        type: 'asset/resource',
+        generator: {
+          filename: 'policy/[name][ext]'
+        }
       }
     ]
   },
@@ -84,7 +137,10 @@ module.exports = {
           template: './src/pages/section.ejs',
           filename: `pages/${section.slug}.html`,
           chunks: ['page'],
-          templateParameters: { section }
+          templateParameters: {
+            section
+          },
+          cache: false
         })
     ),
 
@@ -94,8 +150,33 @@ module.exports = {
         location: 'analytics',
         template_filename: '*',
         priority: 'replace'
+      },
+      {
+        path: footerPath,
+        location: 'brand-footer',
+        template_filename: pageNames,
+        priority: 'replace'
+      },
+
+      ...contentPages.map((page) => ({
+        path: page.path,
+        location: 'brand-content',
+        template_filename: page.filename,
+        priority: 'replace'
+      }))
+    ]),
+
+    {
+      apply(compiler) {
+        compiler.hooks.afterCompile.tap('BrandbookPartials', (compilation) => {
+          compilation.fileDependencies.add(footerPath)
+
+          contentPages.forEach((page) => {
+            compilation.fileDependencies.add(page.path)
+          })
+        })
       }
-    ])
+    }
   ],
 
   optimization: {

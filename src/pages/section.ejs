@@ -2,11 +2,8 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-
     <title><%= section.title %> — Брендбук GARS</title>
-
     <analytics></analytics>
   </head>
 
@@ -17,30 +14,48 @@
         class="A_BrandBack"
         aria-label="Вернуться в брендбук"
       >
-        <img class="Q_BrandBackIcon" data-brand-icon="arrow" alt="" />
+        <span class="Q_BrandBackIcon" aria-hidden="true"></span>
       </a>
 
       <nav class="W_BrandSiteNav" aria-label="Сайт GARS">
-        <a class="A_BrandSiteLink" data-gars-path="/about"> Перейти на сайт </a>
+        <a class="A_BrandSiteLink" data-gars-path="/about">
+          Перейти на сайт
+        </a>
 
-        <a class="A_BrandSiteLink" data-gars-path="/games"> Каталог </a>
+        <a class="A_BrandSiteLink" data-gars-path="/games">
+          Каталог
+        </a>
 
         <a
           class="A_BrandSiteLink"
           data-gars-path="/games"
           aria-label="Поиск игр"
         >
-          <img class="Q_BrandSearchIcon" data-brand-icon="search" alt="" />
+          <img
+            class="Q_BrandSearchIcon"
+            data-brand-icon="search"
+            alt=""
+          />
         </a>
       </nav>
     </header>
 
-    <main class="W_BrandPageContent">
+    <main class="W_BrandPageContent W_BrandPageContent--<%= section.slug %>">
       <h1 class="M_BrandSectionHeading A_Heading A_Heading--h3">
         <%= section.title %>
 
-        <img class="Q_BrandIcon" data-brand-icon="<%= section.icon %>" alt="" />
+        <img
+          class="Q_BrandIcon"
+          data-brand-icon="<%= section.icon %>"
+          alt=""
+        />
       </h1>
+
+      <% if (section.content) { %>
+        <brand-content></brand-content>
+      <% } %>
     </main>
+
+    <brand-footer></brand-footer>
   </body>
 </html>

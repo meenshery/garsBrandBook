@@ -92,3 +92,21 @@
   background: var(--color-background-card-default);
   border-radius: 50%;
 }
+
+/* Brandbook — Colors */
+
+.A_BrandColorTitle {
+  margin: 0;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.A_BrandColorLabel {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
+}

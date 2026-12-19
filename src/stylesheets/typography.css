@@ -1,0 +1,123 @@
+@font-face {
+  font-family: 'Nagel';
+  src: url('../fonts/TEST-nagel_regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Typography page */
+
+.W_BrandPageContent--typography {
+  padding-bottom: 180px;
+}
+
+.W_BrandTypographyContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32, 32px);
+}
+
+/* Font descriptions */
+
+.C_BrandTypographyFonts {
+  border-bottom: 1px solid var(--color-text-secondary);
+}
+
+.C_BrandTypographyFonts .M_BrandDefinition {
+  padding-block: var(--space-32, 32px);
+}
+
+/* Typography scale */
+
+.C_BrandTypeScale {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-60, 60px);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.M_BrandTypeRow {
+  display: grid;
+  grid-template-columns: 82px 82px 163px;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: var(--space-20);
+}
+
+/* Typography labels */
+
+.A_BrandTypeName {
+  font: 400 18px/22px var(--font-ui);
+}
+
+.A_BrandTypeSize {
+  font: 400 var(--font-size-caption)/var(--line-height-caption) var(--font-ui);
+  white-space: nowrap;
+}
+
+/* Typography samples */
+
+.A_BrandTypeSample {
+  display: block;
+  margin: 0;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.A_BrandTypeSample--h1 {
+  font: 400 var(--font-size-h1, 72px)/var(--line-height-h1, 82px)
+    var(--font-heading, 'Nagel', Arial, sans-serif);
+}
+
+.A_BrandTypeSample--h2 {
+  font: 400 var(--font-size-h2, 64px)/var(--line-height-h2, 72px)
+    var(--font-heading, 'Nagel', Arial, sans-serif);
+}
+
+.A_BrandTypeSample--h3 {
+  font: 400 var(--font-size-h3)/var(--line-height-h3) var(--font-ui);
+}
+
+.A_BrandTypeSample--h4 {
+  font: 400 var(--font-size-h4, 32px)/var(--line-height-h4, 36px) var(--font-ui);
+}
+
+.A_BrandTypeSample--h5 {
+  font: 400 var(--font-size-h5)/var(--line-height-h5) var(--font-ui);
+}
+
+.A_BrandTypeSample--text {
+  font: 400 var(--font-size-text)/20px var(--font-ui);
+}
+
+.A_BrandTypeSample--adds {
+  font: 400 var(--font-size-adds, 14px)/var(--line-height-adds, 18px)
+    var(--font-ui);
+}
+
+/* Adaptive */
+
+@media (max-width: 760px) {
+  .W_BrandPageContent--typography {
+    padding-bottom: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .C_BrandTypeScale {
+    gap: var(--space-40);
+  }
+
+  .M_BrandTypeRow {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-12);
+  }
+
+  .A_BrandTypeSample {
+    grid-column: 1 / -1;
+  }
+}

@@ -3,3 +3,30 @@
   align-items: center;
   gap: var(--space-24);
 }
+
+/* Brandbook — Color Swatch */
+
+.M_BrandColorSwatch {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 104px;
+  height: 104px;
+  padding: 8px;
+  background: var(--swatch-color);
+  color: var(--color-text-primary);
+}
+
+.M_BrandColorSwatch--dark {
+  color: var(--color-text-tertiary);
+}
+
+.M_BrandColorSwatch--ink {
+  color: var(--color-brandbook-background);
+}
+
+.M_BrandColorSwatch--focus {
+  outline: 0.5px solid var(--color-text-accent-active);
+  outline-offset: -0.5px;
+}
