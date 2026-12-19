@@ -1,3 +1,4 @@
+import { initializeBrandSearch } from './brand-search'
 const GARS_URL = 'http://localhost:3000'
 
 const icons = require.context('../images', false, /\.svg$/i)
@@ -26,4 +27,6 @@ export function initializeSite() {
   }
 
   favicon.href = icons('./favicon.svg')
+
+  initializeBrandSearch()
 }

@@ -4,7 +4,28 @@
   gap: var(--space-24);
 }
 
-/* Brandbook — Color Swatch */
+/* Definition list */
+
+.M_BrandDefinition {
+  display: grid;
+  grid-template-columns: minmax(0, 236px) minmax(0, 470px);
+  gap: var(--space-20);
+  align-items: start;
+  padding: var(--space-32) 0;
+  border-top: 1px solid var(--color-text-secondary);
+}
+
+/* Typography */
+
+.M_BrandTypeRow {
+  display: grid;
+  grid-template-columns: 82px 82px 163px;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: var(--space-20);
+}
+
+/* Colors */
 
 .M_BrandColorSwatch {
   display: flex;
@@ -29,4 +50,12 @@
 .M_BrandColorSwatch--focus {
   outline: 0.5px solid var(--color-text-accent-active);
   outline-offset: -0.5px;
+}
+
+/* Footer */
+
+.M_SocialNetworkInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }

@@ -26,7 +26,8 @@ const sections = [
   {
     slug: 'composition',
     title: 'Композиция',
-    icon: 'set'
+    icon: 'set',
+    content: true
   },
   {
     slug: 'animation',

@@ -1,3 +1,29 @@
+@media (max-width: 1250px) {
+  .C_Footer {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 350px);
+    align-items: start;
+  }
+
+  .W_FooterNavigation {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .C_FooterSocials {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .W_LinkToSocialNetworks {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
 @media (max-width: 1024px) {
   :root {
     --brand-pill-height: 76px;
@@ -5,6 +31,18 @@
     --brand-pill-gap: 16px;
     --brand-pill-font-size: 36px;
     --brand-pill-line-height: 42px;
+  }
+}
+
+@media (max-width: 760px) {
+  .W_BrandPageContent,
+  .W_BrandPageContent--typography,
+  .W_BrandPageContent--colors {
+    padding-bottom: 80px;
+  }
+
+  .M_BrandDefinition {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
 }
 
@@ -35,10 +73,39 @@
     font-size: 32px;
     line-height: 36px;
   }
+
+  .W_BrandPageContent {
+    gap: var(--space-24);
+  }
+
+  .M_BrandDefinition {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+
+  .C_Footer {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 16px;
+  }
+
+  .C_FooterSocials {
+    width: 100%;
+    max-width: 350px;
+    gap: 8px;
+  }
 }
 
-@media (max-width: 760px) {
-  .W_BrandPageContent--colors {
-    padding-bottom: 80px;
+@media (max-width: 480px) {
+  .C_BrandTypeScale {
+    gap: var(--space-40);
+  }
+
+  .M_BrandTypeRow {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-12);
+  }
+
+  .A_BrandTypeSample {
+    grid-column: 1 / -1;
   }
 }

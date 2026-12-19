@@ -3,12 +3,15 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-20);
-
   min-height: 100svh;
-  padding: var(--space-20);
 }
 
 .S_BrandBook {
   position: relative;
   isolation: isolate;
+  padding: var(--space-20);
+}
+
+.S_BrandPage {
+  padding: 0;
 }

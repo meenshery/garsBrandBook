@@ -3,18 +3,24 @@
 
   --color-text-primary: #f3f2fb;
   --color-text-secondary: #848089;
+  --color-text-tertiary: #4b495f;
+  --color-text-accent: var(--color-button-primary);
   --color-text-accent-hover: #533cf8;
   --color-text-accent-active: #cb43fd;
+  --color-text-error: var(--color-brand-icon-red);
+  --color-text-warning: var(--color-brand-icon-orange);
+  --color-text-success: var(--color-brand-icon-green);
   --color-text-muted: #58727f;
 
   /* Кнопки */
 
   --color-button-primary: #2d10ff;
   --color-button-secondary: #3a2f8c;
-  --color-button-hover: #533cf8;
-  --color-button-active: #cb43fd;
+  --color-button-hover: var(--color-text-accent-hover);
+  --color-button-active: var(--color-text-accent-active);
   --color-button-focus: #2d10ff;
-  --color-button-loading: #47446a;
+  --color-button-loading: var(--color-background-card-active);
+  --color-button-focus-surface: var(--color-background-card-active);
 
   /* Фоны и основные цвета */
 
@@ -22,6 +28,7 @@
   --color-background: #03020b;
   --color-background-primary: var(--color-background);
   --color-background-card-default: #1f1e2a;
+  --color-background-card-active: #47446a;
   --color-blue-slate: #58727f;
   --color-error: #ff755f;
 
@@ -29,6 +36,11 @@
   --color-brand-icon-green: #19e567;
   --color-brand-icon-orange: #ff6f1c;
   --color-brand-icon-red: #ff1c28;
+
+  /* Иконки */
+
+  --color-icons-primary: var(--color-text-primary);
+  --color-icons-secondary: var(--color-text-secondary);
 
   /* Стекло и эффекты */
 
@@ -78,6 +90,7 @@
   --space-12: 12px;
   --space-20: 20px;
   --space-24: 24px;
+  --space-32: 32px;
   --space-40: 40px;
   --space-60: 60px;
   --space-120: 120px;

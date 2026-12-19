@@ -1,3 +1,5 @@
+/* Header */
+
 .W_BrandSiteNav {
   display: flex;
   align-items: center;
@@ -12,6 +14,8 @@
   border-radius: var(--radius-pill);
   background: var(--color-background-card-default);
 }
+
+/* Main page */
 
 .W_BrandBookContent {
   flex: 1;
@@ -36,18 +40,42 @@
   pointer-events: none;
 }
 
+/* Internal pages */
+
 .W_BrandPageContent {
-  width: 100%;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--space-40);
+
+  width: calc(100% - 40px);
   max-width: var(--brand-content-width);
   margin: 0 auto;
+  padding-bottom: 160px;
+
+  color: var(--color-white);
 }
 
-/* Brandbook — Colors */
-
+.W_BrandPageContent--typography,
 .W_BrandPageContent--colors {
   padding-bottom: 180px;
 }
 
+.W_BrandDefinitionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  margin: 0;
+}
+
+.W_BrandDefinitionContent p {
+  margin: 0;
+}
+
+/* Typography and colors */
+
+.W_BrandTypographyContent,
 .W_BrandColorsContent {
   display: flex;
   flex-direction: column;
@@ -68,4 +96,71 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Footer */
+
+.W_FooterNavigation {
+  display: flex;
+  flex: 1 1 600px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-20);
+
+  min-width: 0;
+  max-width: 799px;
+  min-height: 100px;
+}
+
+.W_LinkToSocialNetworks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  width: 100px;
+  min-width: 100px;
+  height: 100px;
+  padding: 6px;
+
+  border-radius: var(--radius-8);
+  background: var(--color-button-hover);
+
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.W_LinkToSocialNetworks:hover,
+.W_LinkToSocialNetworks:focus-visible {
+  outline: 1px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+/* Brandbook — Search */
+
+.W_BrandSiteNav--search-open {
+  position: relative;
+  z-index: 2;
+}
+
+.W_BrandSiteNav--search-open > .A_BrandSiteLink {
+  display: none;
+}
+
+.W_BrandSiteNav--search-open:focus-within {
+  outline: 1px solid var(--color-text-accent-active);
+}
+
+.W_BrandSearchForm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+
+  width: 100%;
+  min-width: 0;
+}
+
+.W_BrandSearchForm[hidden] {
+  display: none;
 }

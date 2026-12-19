@@ -1,10 +1,28 @@
+/* Header */
+
 .C_BrandHeader {
+  position: sticky;
+  top: var(--space-20);
+  z-index: 50;
   display: flex;
+  flex-shrink: 0;
   justify-content: space-between;
   align-items: center;
   gap: var(--space-20);
   width: 100%;
 }
+
+.S_BrandPage > .C_BrandHeader {
+  top: 0;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-20) var(--space-20) 0;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Main page */
 
 .C_BrandBookRow {
   display: flex;
@@ -13,18 +31,73 @@
   gap: var(--space-20);
 }
 
-/* Brandbook — Colors */
+/* Definition lists */
 
+.C_BrandDefinitionList {
+  width: 100%;
+  margin: 0;
+}
+
+.C_BrandTextList {
+  margin: 0;
+  padding-left: 24px;
+  list-style: disc;
+}
+
+/* Typography and colors */
+
+.C_BrandTypographyFonts,
 .C_BrandColorDescription {
   border-bottom: 1px solid var(--color-text-secondary);
 }
 
-.C_BrandColorDescription .M_BrandDefinition {
-  padding-block: var(--space-32);
+.C_BrandTypeScale {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-60);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .C_BrandColorGroup {
   display: flex;
   flex-direction: column;
   gap: var(--space-20);
+}
+
+/* Footer */
+
+.C_Footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-20);
+
+  width: 100%;
+  min-height: 140px;
+  padding: var(--space-20);
+
+  background: var(--color-button-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-ui);
+}
+
+.C_FooterLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-20);
+}
+
+.C_FooterSocials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 25px;
+
+  max-width: 100%;
+  flex-shrink: 0;
 }

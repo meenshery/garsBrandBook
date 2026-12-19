@@ -1,25 +1,32 @@
+/* Typography */
+
 .A_Heading {
   margin: 0;
   font-weight: 400;
 }
 
-.A_Heading--h1 {
+.A_Heading--h1,
+.A_BrandTypeSample--h1 {
   font: 400 var(--font-size-h1) / var(--line-height-h1) var(--font-heading);
 }
 
-.A_Heading--h2 {
+.A_Heading--h2,
+.A_BrandTypeSample--h2 {
   font: 400 var(--font-size-h2) / var(--line-height-h2) var(--font-heading);
 }
 
-.A_Heading--h3 {
+.A_Heading--h3,
+.A_BrandTypeSample--h3 {
   font: 400 var(--font-size-h3) / var(--line-height-h3) var(--font-ui);
 }
 
-.A_Heading--h4 {
+.A_Heading--h4,
+.A_BrandTypeSample--h4 {
   font: 400 var(--font-size-h4) / var(--line-height-h4) var(--font-ui);
 }
 
-.A_Heading--h5 {
+.A_Heading--h5,
+.A_BrandTypeSample--h5 {
   font: 400 var(--font-size-h5) / var(--line-height-h5) var(--font-ui);
 }
 
@@ -27,9 +34,12 @@
   font: 400 var(--font-size-text) / var(--line-height-text) var(--font-ui);
 }
 
-.A_Text--adds {
+.A_Text--adds,
+.A_BrandTypeSample--adds {
   font: 400 var(--font-size-adds) / var(--line-height-adds) var(--font-ui);
 }
+
+/* Brandbook navigation */
 
 .A_BrandButton {
   display: inline-flex;
@@ -53,7 +63,7 @@
     var(--font-ui);
 
   text-align: left;
-  transition: background-color 180ms ease;
+  transition: none;
 }
 
 .A_BrandButton--round {
@@ -81,19 +91,65 @@
   color: var(--color-text-accent-hover);
 }
 
+/* Back button */
+
 .A_BrandBack {
-  display: grid;
-  place-items: center;
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
   flex: 0 0 var(--brand-nav-height);
   width: var(--brand-nav-height);
   height: var(--brand-nav-height);
 
-  background: var(--color-background-card-default);
+  margin: 0;
+  padding: 0;
   border-radius: 50%;
+
+  color: var(--color-text-primary);
+  background: var(--color-background-card-default);
+
+  transform: none;
+  transition: none;
 }
 
-/* Brandbook — Colors */
+.A_BrandBack:hover {
+  color: var(--color-text-accent-hover);
+}
+
+.A_BrandBack:active {
+  color: var(--color-text-accent-active);
+}
+
+.A_BrandBack:focus-visible {
+  outline: 2px solid var(--color-text-accent-hover);
+  outline-offset: 4px;
+}
+
+/* Typography page */
+
+.A_BrandTypeName {
+  font: 400 18px / 22px var(--font-ui);
+}
+
+.A_BrandTypeSize {
+  font: 400 var(--font-size-caption) / var(--line-height-caption) var(--font-ui);
+  white-space: nowrap;
+}
+
+.A_BrandTypeSample {
+  display: block;
+  margin: 0;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.A_BrandTypeSample--text {
+  font: 400 var(--font-size-text) / 20px var(--font-ui);
+}
+
+/* Colors page */
 
 .A_BrandColorTitle {
   margin: 0;
@@ -109,4 +165,112 @@
   font-weight: 400;
   text-align: center;
   white-space: nowrap;
+}
+
+/* Footer */
+
+.A_FooterLink {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-h5);
+}
+
+.A_FooterLink--secondary {
+  color: var(--color-text-secondary);
+}
+
+.A_FooterLink[href]:hover {
+  color: var(--color-text-accent-hover);
+}
+
+.A_FooterLink:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 4px;
+}
+
+.A_FooterNote {
+  flex: 0 1 239px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+
+.A_SocialNetworkName {
+  color: var(--color-text-primary);
+}
+
+.A_SocialNetworkHandle {
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* Brandbook — Search */
+
+.A_BrandSearchToggle,
+.A_BrandSearchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  padding: 0;
+  border: 0;
+
+  background: transparent;
+  color: var(--color-text-primary);
+
+  cursor: pointer;
+  transition: none;
+}
+
+.A_BrandSearchToggle:hover,
+.A_BrandSearchButton:hover {
+  color: var(--color-text-accent-hover);
+}
+
+.A_BrandSearchToggle:active,
+.A_BrandSearchButton:active {
+  color: var(--color-text-accent-active);
+}
+
+.A_BrandSearchInput {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+  border: 0;
+
+  background: transparent;
+  color: var(--color-text-primary);
+
+  font: 400 var(--font-size-text) / var(--line-height-text) var(--font-ui);
+}
+
+.A_BrandSearchInput::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.A_BrandSearchInput:focus {
+  outline: none;
+}
+
+.A_BrandSearchClose {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.A_BrandSearchStatus {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  left: 0;
+
+  padding: 0 var(--space-20);
+
+  color: var(--color-text-primary);
+  font: 400 var(--font-size-adds) / var(--line-height-adds) var(--font-ui);
+
+  pointer-events: none;
 }
