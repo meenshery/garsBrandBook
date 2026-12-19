@@ -1,37 +1,145 @@
 :root {
-  /* Text */
+  /* Цвета текста */
 
   --color-text-primary: #f3f2fb;
   --color-text-secondary: #848089;
-  --color-text-tertiary: #4b495f;
-  --color-text-accent: #2d10ff;
   --color-text-accent-hover: #533cf8;
   --color-text-accent-active: #cb43fd;
-  --color-text-error: #ff1c28;
-  --color-text-warning: #ff6f1c;
-  --color-text-success: #19e567;
+  --color-text-muted: #58727f;
 
-  /* Buttons */
+  /* Кнопки */
 
-  --color-button-primary: var(--color-text-accent);
+  --color-button-primary: #2d10ff;
   --color-button-secondary: #3a2f8c;
-  --color-button-hover: var(--color-text-accent-hover);
-  --color-button-active: var(--color-text-accent-active);
-  --color-button-focus-surface: var(--color-background-card-active);
+  --color-button-hover: #533cf8;
+  --color-button-active: #cb43fd;
+  --color-button-focus: #2d10ff;
+  --color-button-loading: #47446a;
 
-  /* Backgrounds */
+  /* Фоны и основные цвета */
+
+  --color-white: #ffffff;
+  --color-background: #03020b;
+  --color-background-primary: var(--color-background);
+  --color-background-card-default: #1f1e2a;
+  --color-blue-slate: #58727f;
+  --color-error: #ff755f;
 
   --color-brandbook-background: #0a0913;
-  --color-background-card-default: #1f1e2a;
-  --color-background-card-active: #47446a;
+  --color-brand-icon-green: #19e567;
+  --color-brand-icon-orange: #ff6f1c;
+  --color-brand-icon-red: #ff1c28;
 
-  /* Icons */
+  /* Стекло и эффекты */
 
-  --color-icons-primary: var(--color-text-primary);
-  --color-icons-secondary: var(--color-text-secondary);
+  --color-glass-surface: rgba(60, 73, 79, 0.2);
+  --color-glass-border: rgba(202, 217, 240, 0.55);
+  --color-glass-highlight: rgba(255, 255, 255, 0.22);
+  --color-shadow: rgba(0, 0, 0, 0.18);
+  --color-ambient-curve: rgba(0, 80, 255, 0.75);
 
-  /* Spacing */
+  --shadow-glass:
+    inset 0 1px 0 var(--color-glass-highlight), 0 7px 18px var(--color-shadow);
 
-  --space-32: 32px;
+  --gradient-accent: linear-gradient(
+    33deg,
+    #cc4800 -8.42%,
+    #7f2464 23.3%,
+    #3200c8 55.02%
+  );
+
+  --gradient-accent-reverse: linear-gradient(
+    213deg,
+    #cc4800 -8.42%,
+    #7f2464 23.3%,
+    #3200c8 55.02%
+  );
+
+  --gradient-ambient:
+    radial-gradient(
+      ellipse 38% 30% at 9% -2%,
+      #008dff 0%,
+      #004be7 28%,
+      #080080 60%,
+      transparent 82%
+    ),
+    radial-gradient(
+      ellipse 18% 70% at 64% -4%,
+      #00a5e8 0%,
+      #0567d8 30%,
+      #08048c 60%,
+      transparent 86%
+    ),
+    radial-gradient(ellipse 38% 40% at 84% 98%, #08007e 0%, transparent 92%);
+
+  /* Отступы */
+
+  --space-2: 8px;
+  --space-12: 12px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-40: 40px;
   --space-60: 60px;
+  --space-120: 120px;
+
+  /* Скругления */
+
+  --radius-xs: 4px;
+  --radius-8: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-20: 20px;
+  --radius-pill: 999px;
+
+  /* Типографика */
+
+  --font-heading: 'Nagel', Arial, Helvetica, sans-serif;
+  --font-ui: 'TT Norms Pro', Arial, Helvetica, sans-serif;
+
+  --font-size-h1: 72px;
+  --line-height-h1: 82px;
+
+  --font-size-h2: 64px;
+  --line-height-h2: 72px;
+
+  --font-size-h3: 48px;
+  --line-height-h3: 54px;
+
+  --font-size-h4: 32px;
+  --line-height-h4: 36px;
+
+  --font-size-h5: 20px;
+  --line-height-h5: 24px;
+
+  --font-size-text: 16px;
+  --line-height-text: 18px;
+
+  --font-size-adds: 14px;
+  --line-height-adds: 18px;
+
+  --font-size-body: var(--font-size-text);
+  --line-height-body: var(--line-height-text);
+
+  --font-size-caption: var(--font-size-adds);
+  --line-height-caption: var(--line-height-adds);
+
+  /* Анимации */
+
+  --duration-base: 300ms;
+  --duration-slow: 450ms;
+
+  /* Компоненты брендбука */
+
+  --brand-pill-height: 94px;
+  --brand-pill-padding-x: 40px;
+  --brand-pill-gap: 28px;
+  --brand-pill-font-size: var(--font-size-h3);
+  --brand-pill-line-height: var(--line-height-h3);
+
+  --brand-icon-size: 24px;
+  --brand-sticker-size: 64px;
+
+  --brand-nav-width: 360px;
+  --brand-nav-height: 42px;
+  --brand-content-width: 726px;
 }
