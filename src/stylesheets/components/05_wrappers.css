@@ -5,17 +5,17 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-12);
-
-  width: var(--brand-nav-width);
+  width: 200px;
   max-width: 100%;
+  height: var(--brand-nav-height);
   min-height: var(--brand-nav-height);
-  padding: 0 var(--space-20);
-
+  margin-left: auto;
+  padding: var(--space-12) var(--space-24);
   border-radius: var(--radius-pill);
   background: var(--color-background-card-default);
 }
 
-/* Main page */
+/* Main */
 
 .W_BrandBookContent {
   flex: 1;
@@ -40,19 +40,17 @@
   pointer-events: none;
 }
 
-/* Internal pages */
+/* pages */
 
 .W_BrandPageContent {
   display: flex;
   flex: 1 0 auto;
   flex-direction: column;
   gap: var(--space-40);
-
   width: calc(100% - 40px);
   max-width: var(--brand-content-width);
   margin: 0 auto;
   padding-bottom: 160px;
-
   color: var(--color-white);
 }
 
@@ -73,7 +71,7 @@
   margin: 0;
 }
 
-/* Typography and colors */
+/* Typo and colors */
 
 .W_BrandTypographyContent,
 .W_BrandColorsContent {
@@ -107,7 +105,6 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-20);
-
   min-width: 0;
   max-width: 799px;
   min-height: 100px;
@@ -118,15 +115,12 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-
   width: 100px;
   min-width: 100px;
   height: 100px;
   padding: 6px;
-
   border-radius: var(--radius-8);
   background: var(--color-button-hover);
-
   font-size: var(--font-size-caption);
   line-height: var(--line-height-caption);
 }
@@ -137,11 +131,12 @@
   outline-offset: 2px;
 }
 
-/* Brandbook — Search */
+/* Search */
 
 .W_BrandSiteNav--search-open {
   position: relative;
   z-index: 2;
+  width: var(--brand-nav-width);
 }
 
 .W_BrandSiteNav--search-open > .A_BrandSiteLink {
@@ -156,7 +151,6 @@
   display: flex;
   align-items: center;
   gap: var(--space-12);
-
   width: 100%;
   min-width: 0;
 }

@@ -35,7 +35,6 @@
 
 .Q_BrandBackIcon {
   --back-icon: url('../../images/arrow-back.svg');
-
   display: block;
   width: 16px;
   height: 16px;
