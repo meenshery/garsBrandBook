@@ -253,7 +253,9 @@ export function initializeBrandSearch() {
   }
 
   const nav = document.querySelector('.W_BrandSiteNav')
-  const toggle = nav?.querySelector('.A_BrandSearchToggle')
+  const panel = nav?.querySelector('.W_BrandMenuPanel')
+  const toggle = panel?.querySelector('.A_BrandSearchToggle')
+  const menuToggle = nav?.querySelector('.A_BrandMenuToggle')
 
   if (!toggle || nav.querySelector('.W_BrandSearchForm')) return
 
@@ -302,13 +304,30 @@ export function initializeBrandSearch() {
     </div>
   `
 
-  nav.append(form)
+  panel.append(form)
 
   const input = form.querySelector('input')
   const close = form.querySelector('.A_BrandSearchClose')
   const dropdown = form.querySelector('.W_BrandSearchDropdown')
   const list = form.querySelector('.C_BrandSearchResults')
   const status = form.querySelector('.A_BrandSearchStatus')
+
+  const mobile = window.matchMedia('(max-width: 600px)')
+
+  function openMenu() {
+    nav.classList.add('W_BrandSiteNav--menu-open')
+    menuToggle.setAttribute('aria-expanded', 'true')
+    menuToggle.setAttribute('aria-label', 'Закрыть меню')
+  }
+
+  function closeMenu(restoreFocus = false) {
+    closeSearch(false)
+    nav.classList.remove('W_BrandSiteNav--menu-open')
+    menuToggle.setAttribute('aria-expanded', 'false')
+    menuToggle.setAttribute('aria-label', 'Открыть меню')
+
+    if (restoreFocus && mobile.matches) menuToggle.focus()
+  }
 
   let indexPromise
   let searchRun = 0
@@ -327,6 +346,8 @@ export function initializeBrandSearch() {
   }
 
   function openSearch() {
+    if (mobile.matches) openMenu()
+
     nav.classList.add('W_BrandSiteNav--search-open')
     toggle.setAttribute('aria-expanded', 'true')
 
@@ -351,7 +372,7 @@ export function initializeBrandSearch() {
   }
 
   function navigate(url) {
-    closeSearch(false)
+    closeMenu()
     window.location.assign(url)
   }
 
@@ -436,6 +457,24 @@ export function initializeBrandSearch() {
     renderResults(results, query)
   }
 
+  menuToggle.addEventListener('click', () => {
+    if (nav.classList.contains('W_BrandSiteNav--menu-open')) {
+      closeMenu()
+    } else {
+      openMenu()
+      panel.querySelector('a').focus()
+    }
+  })
+
+  mobile.addEventListener('change', () => {
+    const focusInside = nav.contains(document.activeElement)
+    closeMenu()
+    if (focusInside) {
+      if (mobile.matches) menuToggle.focus()
+      else toggle.focus()
+    }
+  })
+
   toggle.addEventListener('click', openSearch)
 
   close.addEventListener('click', () => closeSearch())
@@ -474,9 +513,36 @@ export function initializeBrandSearch() {
     links[next].focus()
   })
 
-  document.addEventListener('pointerdown', (event) => {
-    if (!form.hidden && !nav.contains(event.target)) {
-      closeSearch(false)
+  nav.addEventListener('keydown', (event) => {
+    if (
+      event.key === 'Escape' &&
+      !event.defaultPrevented &&
+      nav.classList.contains('W_BrandSiteNav--menu-open')
+    ) {
+      event.preventDefault()
+      closeMenu(true)
     }
+  })
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!nav.contains(event.target)) {
+      if (mobile.matches) closeMenu()
+      else if (!form.hidden) closeSearch(false)
+    }
+  })
+
+  nav.addEventListener('focusout', (event) => {
+    if (
+      event.relatedTarget &&
+      !nav.contains(event.relatedTarget) &&
+      mobile.matches &&
+      nav.classList.contains('W_BrandSiteNav--menu-open')
+    ) {
+      closeMenu()
+    }
+  })
+
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) closeMenu()
   })
 }

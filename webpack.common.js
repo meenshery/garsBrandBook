@@ -54,6 +54,7 @@ const sections = [
 const pageNames = sections.map((section) => `pages/${section.slug}.html`)
 
 const footerPath = path.resolve(__dirname, 'src/partials/footer.html')
+const headerNavPath = path.resolve(__dirname, 'src/partials/header-nav.html')
 
 const contentPages = sections
   .filter((section) => section.content)
@@ -153,6 +154,12 @@ module.exports = {
         priority: 'replace'
       },
       {
+        path: headerNavPath,
+        location: 'brand-navigation',
+        template_filename: ['index.html', ...pageNames],
+        priority: 'replace'
+      },
+      {
         path: footerPath,
         location: 'brand-footer',
         template_filename: pageNames,
@@ -171,6 +178,7 @@ module.exports = {
       apply(compiler) {
         compiler.hooks.afterCompile.tap('BrandbookPartials', (compilation) => {
           compilation.fileDependencies.add(footerPath)
+          compilation.fileDependencies.add(headerNavPath)
 
           contentPages.forEach((page) => {
             compilation.fileDependencies.add(page.path)

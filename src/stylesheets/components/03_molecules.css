@@ -2,17 +2,20 @@
   display: flex;
   align-items: center;
   gap: var(--space-24);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Definition */
 
 .M_BrandDefinition {
   display: grid;
-  grid-template-columns: minmax(0, 236px) minmax(0, 470px);
+  grid-template-columns: minmax(0, 236fr) minmax(0, 470fr);
   gap: var(--space-20);
   align-items: start;
   padding: var(--space-32) 0;
   border-top: 1px solid var(--color-text-secondary);
+  overflow-wrap: anywhere;
 }
 
 /* Typo */
@@ -32,9 +35,10 @@
   align-items: flex-end;
   justify-content: center;
   box-sizing: border-box;
-  width: 104px;
-  height: 104px;
-  padding: 8px;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: var(--space-2);
   background: var(--swatch-color);
   color: var(--color-text-primary);
 }
@@ -45,6 +49,11 @@
 
 .M_BrandColorSwatch--ink {
   color: var(--color-brandbook-background);
+}
+
+.M_BrandColorSwatch--outline {
+  outline: 1px solid var(--color-text-tertiary);
+  outline-offset: -1px;
 }
 
 .M_BrandColorSwatch--focus {

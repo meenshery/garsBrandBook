@@ -9,7 +9,7 @@
 .S_BrandBook {
   position: relative;
   isolation: isolate;
-  padding: var(--space-20);
+  padding: var(--brand-header-top) var(--brand-page-gutter) var(--space-20);
 }
 
 .S_BrandPage {

@@ -143,11 +143,15 @@
 
   /* Компоненты брендбука */
 
-  --brand-pill-height: 94px;
-  --brand-pill-padding-x: 40px;
-  --brand-pill-gap: 28px;
-  --brand-pill-font-size: var(--font-size-h3);
-  --brand-pill-line-height: var(--line-height-h3);
+  --brand-pill-height: clamp(56px, 7.34375vw, 94px);
+  --brand-pill-padding-x: clamp(20px, 3.125vw, 40px);
+  --brand-pill-gap: clamp(12px, 2.1875vw, 28px);
+  --brand-pill-font-size: clamp(20px, 3.75vw, 48px);
+  --brand-pill-line-height: 1.125;
+  --brand-row-gap: clamp(8px, 1.5625vw, 20px);
+  --brand-nav-gap: clamp(12px, 1.5625vw, 20px);
+  --brand-page-gutter: var(--space-20);
+  --brand-header-top: var(--space-20);
 
   --brand-icon-size: 24px;
   --brand-sticker-size: 64px;

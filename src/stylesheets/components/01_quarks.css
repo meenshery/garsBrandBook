@@ -86,3 +86,37 @@
   color: var(--color-text-accent-active);
   font-weight: inherit;
 }
+
+/* Mobile menu */
+
+.Q_BrandMenuIcon {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.A_BrandMenuToggle[aria-expanded='false'] .Q_BrandMenuIcon {
+  background-color: currentColor;
+  mask: url('../../images/burger.svg') center / contain no-repeat;
+}
+
+.A_BrandMenuToggle[aria-expanded='true'] .Q_BrandMenuIcon::before,
+.A_BrandMenuToggle[aria-expanded='true'] .Q_BrandMenuIcon::after {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  content: '';
+}
+
+.A_BrandMenuToggle[aria-expanded='true'] .Q_BrandMenuIcon::before {
+  transform: rotate(45deg);
+}
+
+.A_BrandMenuToggle[aria-expanded='true'] .Q_BrandMenuIcon::after {
+  transform: rotate(-45deg);
+}

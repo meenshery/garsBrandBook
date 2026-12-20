@@ -70,10 +70,12 @@
 /* Footer */
 
 .C_Footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 239px 350px;
+  grid-template-areas:
+    'links note socials'
+    'legal note socials';
+  align-items: end;
   gap: var(--space-20);
   width: 100%;
   min-height: 140px;
@@ -88,15 +90,26 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-12) var(--space-20);
+  min-width: 0;
+}
+
+.C_FooterLinks--primary {
+  grid-area: links;
+  align-self: start;
+}
+
+.C_FooterLinks--legal {
+  grid-area: legal;
 }
 
 .C_FooterSocials {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  grid-area: socials;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 100px));
+  align-items: end;
   gap: 25px;
+  min-width: 0;
   max-width: 100%;
-  flex-shrink: 0;
 }
 
 .C_BrandSearchResults {

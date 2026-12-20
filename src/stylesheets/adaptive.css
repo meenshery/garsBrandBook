@@ -1,111 +1,381 @@
+/* Intermediate desktops and tablets */
+
 @media (max-width: 1250px) {
   .C_Footer {
-    display: grid;
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(0, 350px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 350px);
+    grid-template-areas:
+      'links links'
+      'legal legal'
+      'note socials';
     align-items: start;
-  }
-
-  .W_FooterNavigation {
-    grid-column: 1 / -1;
-    min-height: 0;
-  }
-
-  .C_FooterSocials {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .W_LinkToSocialNetworks {
-    width: 100%;
-    min-width: 0;
-  }
-}
-
-@media (max-width: 1024px) {
-  :root {
-    --brand-pill-height: 76px;
-    --brand-pill-padding-x: 28px;
-    --brand-pill-gap: 16px;
-    --brand-pill-font-size: 36px;
-    --brand-pill-line-height: 42px;
   }
 }
 
 @media (max-width: 760px) {
-  .W_BrandPageContent,
-  .W_BrandPageContent--typography,
-  .W_BrandPageContent--colors {
+  .W_BrandPageContent {
     padding-bottom: 80px;
+  }
+
+  .W_BrandColorSwatches {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: var(--space-12);
   }
 
   .M_BrandDefinition {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }
-}
-
-@media (max-width: 600px) {
-  :root {
-    --brand-pill-height: 56px;
-    --brand-pill-padding-x: 20px;
-    --brand-pill-gap: 12px;
-    --brand-pill-font-size: 24px;
-    --brand-pill-line-height: 28px;
-    --brand-icon-size: 20px;
-  }
-
-  .C_BrandHeader {
-    flex-wrap: wrap;
-  }
-
-  .W_BrandSiteNav {
-    width: 100%;
-  }
-
-  .C_BrandBookRow,
-  .W_BrandBookNav {
-    gap: var(--space-12);
-  }
-
-  .A_Heading--h3 {
-    font-size: 32px;
-    line-height: 36px;
-  }
-
-  .W_BrandPageContent {
-    gap: var(--space-24);
-  }
-
-  .M_BrandDefinition {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-12);
-  }
 
   .C_Footer {
     grid-template-columns: minmax(0, 1fr);
-    padding: 20px 16px;
+    grid-template-areas:
+      'links'
+      'socials'
+      'legal'
+      'note';
+    gap: var(--space-20);
   }
 
   .C_FooterSocials {
     width: 100%;
     max-width: 350px;
-    gap: 8px;
+  }
+
+  .A_FooterNote {
+    max-width: 100%;
   }
 }
 
-@media (max-width: 480px) {
-  .C_BrandTypeScale {
-    gap: var(--space-40);
+/* Phones */
+
+@media (max-width: 600px) {
+  :root {
+    --brand-header-top: var(--space-12);
+    --brand-pill-height: clamp(52px, calc(5.714vw + 33.715px), 56px);
+    --brand-pill-padding-x: clamp(14px, calc(8.572vw - 13.43px), 20px);
+    --brand-pill-gap: clamp(8px, calc(5.714vw - 10.285px), 12px);
+    --brand-pill-font-size: clamp(18px, 5.128vw, 20px);
+    --brand-pill-line-height: 1.2;
+    --brand-icon-size: clamp(20px, 6.154vw, 24px);
+    --brand-row-gap: 8px;
+    --brand-nav-gap: var(--space-12);
   }
 
-  .M_BrandTypeRow {
-    grid-template-columns: 1fr auto;
+  [data-brand-search-anchor] {
+    scroll-margin-top: 82px;
+  }
+
+  /* Header */
+
+  .C_BrandHeader {
+    flex-wrap: nowrap;
     gap: var(--space-12);
   }
 
+  .A_BrandHomeLogo {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .A_BrandMenuToggle {
+    display: inline-flex;
+  }
+
+  .Q_BrandSearchIcon,
+  .Q_BrandBackIcon {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+
+  .W_BrandSiteNav,
+  .W_BrandSiteNav--search-open {
+    flex: 0 0 64px;
+    width: 64px;
+    height: var(--brand-nav-height);
+    padding: 0;
+    background: transparent;
+  }
+
+  .W_BrandSiteNav--search-open:focus-within {
+    outline: none;
+  }
+
+  .W_BrandMenuPanel {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    width: min(350px, calc(100vw - 2 * var(--brand-page-gutter)));
+    padding: var(--space-12);
+    border-radius: var(--radius-20);
+    background: var(--color-background-card-default);
+  }
+
+  .W_BrandSiteNav--menu-open .W_BrandMenuPanel {
+    display: flex;
+  }
+
+  .W_BrandMenuPanel > .A_BrandSiteLink {
+    justify-content: space-between;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-12);
+    border-radius: var(--radius-8);
+  }
+
+  .W_BrandMenuPanel > .A_BrandSiteLink:hover {
+    background: var(--color-background-card-active);
+  }
+
+  /* Search */
+
+  .A_BrandSearchToggleLabel {
+    display: inline;
+  }
+
+  .W_BrandSearchForm {
+    min-height: 44px;
+    padding-inline: var(--space-12);
+    border-radius: var(--radius-pill);
+    background: var(--color-button-secondary);
+  }
+
+  .W_BrandSearchForm:focus-within {
+    outline: 1px solid var(--color-text-accent-active);
+  }
+
+  .A_BrandSearchSubmit,
+  .A_BrandSearchClose {
+    width: 32px;
+    height: 44px;
+  }
+
+  .A_BrandSearchClose {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .W_BrandSearchDropdown {
+    max-height: min(360px, calc(100dvh - 146px));
+    overscroll-behavior: contain;
+  }
+
+  .A_BrandSearchResult {
+    min-height: 44px;
+    justify-content: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* Home */
+
+  .S_BrandBook {
+    padding-bottom: max(var(--space-40), env(safe-area-inset-bottom));
+  }
+
+  .W_BrandBookNav {
+    flex-flow: row wrap;
+    align-items: center;
+    align-content: flex-end;
+    gap: var(--brand-nav-gap) var(--brand-row-gap);
+  }
+
+  .C_BrandBookRow {
+    display: contents;
+  }
+
+  .A_BrandButton {
+    font-size: var(--brand-pill-font-size);
+    line-height: var(--brand-pill-line-height);
+  }
+
+  /* Page titles and definitions */
+
+  .S_BrandPage {
+    gap: var(--space-32);
+  }
+
+  .W_BrandPageContent {
+    gap: var(--space-32);
+    padding-bottom: var(--space-2);
+  }
+
+  .M_BrandSectionHeading {
+    gap: var(--space-20);
+    font-size: clamp(28px, 12.31vw, 48px);
+    line-height: 1.125;
+  }
+
+  .W_BrandPageContent--brand-platform .M_BrandSectionHeading {
+    font-size: clamp(26px, 8.205vw, 32px);
+  }
+
+  .M_BrandDefinition {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-20) var(--space-40);
+  }
+
+  .M_BrandDefinition > dt {
+    font-size: var(--font-size-h5);
+    line-height: var(--line-height-h5);
+  }
+
+  .M_BrandDefinition > dd {
+    font-size: var(--font-size-text);
+    line-height: 20px;
+  }
+
+  .C_BrandDefinitionList > .M_BrandDefinition:last-child {
+    padding-bottom: 0;
+  }
+
+  .C_BrandTextList {
+    padding-left: var(--space-24);
+  }
+
+  /* Typography */
+
+  .C_BrandTypographyFonts {
+    border-bottom: 0;
+  }
+
+  .C_BrandTypographyFonts .M_BrandDefinition {
+    gap: var(--space-2);
+    padding-block: var(--space-32);
+  }
+
+  .C_BrandTypographyFonts .M_BrandDefinition > dt {
+    font-size: var(--font-size-text);
+    line-height: 20px;
+  }
+
+  .C_BrandTypeScale {
+    gap: var(--space-20);
+  }
+
+  .M_BrandTypeRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 163px);
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+      'name sample'
+      'size sample';
+    gap: 4px var(--space-12);
+  }
+
+  .A_BrandTypeName {
+    grid-area: name;
+    align-self: end;
+  }
+
+  .A_BrandTypeSize {
+    grid-area: size;
+    align-self: start;
+    color: var(--color-text-secondary);
+  }
+
   .A_BrandTypeSample {
-    grid-column: 1 / -1;
+    grid-area: sample;
+    align-self: center;
+  }
+
+  /* Colors */
+
+  .C_BrandColorDescription .M_BrandDefinition {
+    gap: var(--space-32);
+    padding-block: var(--space-20);
+  }
+
+  .C_BrandColorDescription > .M_BrandDefinition:last-child {
+    padding-bottom: var(--space-20);
+  }
+
+  .W_BrandColorGroups {
+    gap: var(--space-32);
+  }
+
+  .C_BrandColorGroup {
+    gap: var(--space-12);
+  }
+
+  .A_BrandColorTitle {
+    font-size: var(--font-size-h5);
+    line-height: var(--line-height-h5);
+  }
+
+  .W_BrandColorSwatches {
+    gap: var(--space-12);
+  }
+
+  /* Footer */
+
+  .C_Footer {
+    padding-block: var(--space-32);
+    gap: var(--space-20);
+  }
+
+  .C_FooterLinks {
+    gap: var(--space-2) var(--space-12);
+  }
+
+  .C_FooterLinks--legal {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .C_FooterLinks .A_FooterLink {
+    font-size: var(--font-size-text);
+    line-height: 20px;
+  }
+
+  .C_FooterLinks--legal .A_FooterLink,
+  .A_FooterNote {
+    font-size: var(--font-size-adds);
+    line-height: var(--line-height-adds);
+  }
+
+  .C_FooterSocials {
+    max-width: none;
+    gap: clamp(8px, 6.4vw, 25px);
+  }
+}
+
+/* Narrow phones */
+
+@media (max-width: 480px) {
+  .W_BrandColorSwatches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 359px) {
+  .M_BrandSectionHeading {
+    gap: var(--space-12);
+  }
+
+  .W_BrandColorSwatches {
+    gap: var(--space-2);
+  }
+
+  .M_BrandColorSwatch {
+    padding: 4px;
+  }
+
+  .A_BrandColorLabel {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .C_FooterSocials {
+    gap: var(--space-2);
+  }
+
+  .W_LinkToSocialNetworks {
+    font-size: 12px;
+    line-height: 16px;
   }
 }

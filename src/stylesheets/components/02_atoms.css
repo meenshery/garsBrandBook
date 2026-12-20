@@ -49,6 +49,7 @@
   gap: var(--brand-pill-gap);
   width: fit-content;
   max-width: 100%;
+  min-width: 0;
   min-height: var(--brand-pill-height);
   padding: 0 var(--brand-pill-padding-x);
   border: 0;
@@ -154,7 +155,7 @@
   line-height: var(--line-height-caption);
   font-weight: 400;
   text-align: center;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 /* Footer */
@@ -179,7 +180,8 @@
 }
 
 .A_FooterNote {
-  flex: 0 1 239px;
+  grid-area: note;
+  min-width: 0;
   margin: 0;
   color: var(--color-text-secondary);
   font-size: var(--font-size-caption);
@@ -275,4 +277,33 @@
   color: var(--color-text-secondary);
 
   font: 400 var(--font-size-adds) / var(--line-height-adds) var(--font-ui);
+}
+
+/* Mobile header */
+
+.A_BrandHomeBack,
+.A_BrandMenuToggle,
+.A_BrandSearchToggleLabel {
+  display: none;
+}
+
+.A_BrandMenuToggle {
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: var(--brand-nav-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-background-card-default);
+  color: var(--color-icons-primary);
+  transition: none;
+}
+
+.A_BrandMenuToggle:hover {
+  color: var(--color-text-accent-hover);
+}
+
+.A_BrandMenuToggle:active {
+  color: var(--color-text-accent-active);
 }
