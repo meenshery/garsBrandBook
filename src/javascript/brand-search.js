@@ -41,6 +41,9 @@ const sections = [
   }
 ]
 
+const anchorSelector =
+  'h2, h3, h4, h5, h6, dt, .A_BrandTypeName, .A_BrandColorLabel'
+
 function normalize(value) {
   return value
     .toLowerCase()
@@ -49,24 +52,65 @@ function normalize(value) {
     .trim()
 }
 
-function matches(value, query) {
-  const words = normalize(value).split(' ')
-
-  return query
-    .split(' ')
-    .every((word) => words.some((item) => item.startsWith(word)))
+function textOf(element) {
+  return (element?.textContent || '').replace(/\s+/g, ' ').trim()
 }
 
-function relevance(section, query) {
-  if (normalize(section.title) === query) return 100
-  if (matches(section.title, query)) return 90
+function matches(value, query) {
+  const text = normalize(value)
 
-  if (section.labels.some((label) => normalize(label) === query)) return 80
-  if (section.labels.some((label) => matches(label, query))) return 70
-  if (matches(section.keywords, query)) return 60
-  if (matches(section.text, query)) return 30
+  return query.split(' ').every((word) => text.includes(word))
+}
+
+function titleScore(title, query) {
+  const value = normalize(title)
+
+  if (value === query) return 100
+  if (value.startsWith(query)) return 90
+  if (matches(title, query)) return 80
 
   return 0
+}
+
+function addAnchors(content) {
+  if (!content) return []
+
+  const used = new Set(
+    Array.from(content.querySelectorAll('[id]'), (element) => element.id)
+  )
+
+  return Array.from(content.querySelectorAll(anchorSelector), (label) => {
+    const title = textOf(label)
+
+    if (!label.id) {
+      const base = 'brand-' + (normalize(title).replace(/ /g, '-') || 'part')
+      let id = base
+      let number = 2
+
+      while (used.has(id)) {
+        id = base + '-' + number++
+      }
+
+      label.id = id
+      used.add(id)
+    }
+
+    label.setAttribute('data-brand-search-anchor', '')
+
+    const block = label.closest(
+      '.M_BrandDefinition, .M_BrandTypeRow, .M_BrandColorSwatch, .C_BrandColorGroup, section'
+    )
+
+    const group = label.closest('.C_BrandColorGroup')
+    const groupTitle = textOf(group?.querySelector('h2'))
+
+    return {
+      id: label.id,
+      title,
+      text: textOf(block || label),
+      group: groupTitle === title ? '' : groupTitle
+    }
+  })
 }
 
 async function loadSections() {
@@ -82,7 +126,7 @@ async function loadSections() {
       const result = {
         ...section,
         url,
-        labels: [],
+        items: [],
         text: ''
       }
 
@@ -95,14 +139,8 @@ async function loadSections() {
         const page = new DOMParser().parseFromString(html, 'text/html')
         const content = page.querySelector('.W_BrandPageContent')
 
-        if (content) {
-          result.labels = Array.from(
-            content.querySelectorAll('h1, h2, h3, h4, h5, h6, dt'),
-            (label) => label.textContent
-          )
-
-          result.text = content.textContent
-        }
+        result.items = addAnchors(content)
+        result.text = textOf(content)
       } catch {}
 
       return result
@@ -110,26 +148,116 @@ async function loadSections() {
   )
 }
 
+function findResults(index, query) {
+  const results = []
+
+  index.forEach((section) => {
+    const items = section.items
+      .map((item) => {
+        const score = titleScore(item.title, query)
+
+        return {
+          title: item.title,
+          context: [section.title, item.group].filter(Boolean).join(' · '),
+          url: section.url + '#' + encodeURIComponent(item.id),
+          score: score || (matches(item.text, query) ? 40 : 0),
+          excerpt: score ? '' : item.text
+        }
+      })
+      .filter((item) => item.score)
+
+    const score = titleScore(section.title, query)
+
+    if (score) {
+      results.push({
+        ...section,
+        score: score + 5,
+        context: '',
+        excerpt: ''
+      })
+    } else if (!items.length) {
+      if (matches(section.keywords, query)) {
+        results.push({
+          ...section,
+          score: 60,
+          context: '',
+          excerpt: section.keywords
+        })
+      } else if (matches(section.text, query)) {
+        results.push({
+          ...section,
+          score: 30,
+          context: '',
+          excerpt: section.text
+        })
+      }
+    }
+
+    results.push(...items)
+  })
+
+  return results.sort((a, b) => b.score - a.score).slice(0, 6)
+}
+
+function highlightPattern(query) {
+  const words = query
+    .split(' ')
+    .sort((a, b) => b.length - a.length)
+    .map((word) => word.replace(/е/g, '[её]'))
+
+  return new RegExp('(' + words.join('|') + ')', 'gi')
+}
+
+function highlight(element, value, query) {
+  value.split(highlightPattern(query)).forEach((part, index) => {
+    if (index % 2 === 0) {
+      element.append(document.createTextNode(part))
+    } else {
+      const mark = document.createElement('mark')
+
+      mark.className = 'Q_BrandSearchMatch'
+      mark.textContent = part
+
+      element.append(mark)
+    }
+  })
+}
+
+function excerpt(value, query) {
+  const position = value.search(highlightPattern(query))
+  const start = Math.max(0, position - 25)
+  const end = Math.min(value.length, start + 90)
+
+  return (
+    (start ? '…' : '') +
+    value.slice(start, end) +
+    (end < value.length ? '…' : '')
+  )
+}
+
 export function initializeBrandSearch() {
+  addAnchors(document.querySelector('.W_BrandPageContent'))
+
+  if (window.location.hash) {
+    try {
+      const target = document.getElementById(
+        decodeURIComponent(window.location.hash.slice(1))
+      )
+
+      if (target?.hasAttribute('data-brand-search-anchor')) {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ block: 'start' })
+        })
+      }
+    } catch {}
+  }
+
   const nav = document.querySelector('.W_BrandSiteNav')
-  const icon = nav?.querySelector('.Q_BrandSearchIcon')
-  const oldLink = icon?.closest('.A_BrandSiteLink')
+  const toggle = nav?.querySelector('.A_BrandSearchToggle')
 
-  if (!oldLink || nav.querySelector('.W_BrandSearchForm')) return
-  const searchIcon = document.createElement('span')
+  if (!toggle || nav.querySelector('.W_BrandSearchForm')) return
 
-  searchIcon.className = 'Q_BrandSearchIcon'
-  searchIcon.setAttribute('aria-hidden', 'true')
-
-  const toggle = document.createElement('button')
-
-  toggle.type = 'button'
-  toggle.className = 'A_BrandSiteLink A_BrandSearchToggle'
-  toggle.setAttribute('aria-label', 'Поиск по брендбуку')
   toggle.setAttribute('aria-expanded', 'false')
-  toggle.append(searchIcon.cloneNode(true))
-
-  oldLink.replaceWith(toggle)
 
   const form = document.createElement('form')
 
@@ -143,32 +271,60 @@ export function initializeBrandSearch() {
       type="text"
       placeholder="Поиск по брендбуку"
       aria-label="Поиск по брендбуку"
+      aria-controls="brand-search-results"
       autocomplete="off"
     />
+
     <button
       class="A_BrandSearchButton A_BrandSearchSubmit"
       type="submit"
       aria-label="Найти раздел"
-    ></button>
+    >
+      <span class="Q_BrandSearchIcon" aria-hidden="true"></span>
+    </button>
+
     <button
       class="A_BrandSearchButton A_BrandSearchClose"
       type="button"
       aria-label="Закрыть поиск"
-    >×</button>
-    <span class="A_BrandSearchStatus" role="status"></span>
+    >
+      ×
+    </button>
+
+    <div class="W_BrandSearchDropdown" hidden>
+      <ul
+        class="C_BrandSearchResults"
+        id="brand-search-results"
+        aria-label="Результаты поиска"
+      ></ul>
+
+      <p class="A_BrandSearchStatus" role="status" hidden></p>
+    </div>
   `
 
   nav.append(form)
 
   const input = form.querySelector('input')
-  const submit = form.querySelector('.A_BrandSearchSubmit')
   const close = form.querySelector('.A_BrandSearchClose')
+  const dropdown = form.querySelector('.W_BrandSearchDropdown')
+  const list = form.querySelector('.C_BrandSearchResults')
   const status = form.querySelector('.A_BrandSearchStatus')
-
-  submit.append(searchIcon.cloneNode(true))
 
   let indexPromise
   let searchRun = 0
+
+  function clearResults() {
+    list.replaceChildren()
+    status.textContent = ''
+    status.hidden = true
+    dropdown.hidden = true
+  }
+
+  function showMessage(message) {
+    dropdown.hidden = false
+    status.textContent = message
+    status.hidden = false
+  }
 
   function openSearch() {
     nav.classList.add('W_BrandSiteNav--search-open')
@@ -176,6 +332,8 @@ export function initializeBrandSearch() {
 
     form.hidden = false
     input.focus()
+
+    indexPromise ||= loadSections()
   }
 
   function closeSearch(restoreFocus = true) {
@@ -183,7 +341,8 @@ export function initializeBrandSearch() {
 
     form.hidden = true
     input.value = ''
-    status.textContent = ''
+
+    clearResults()
 
     nav.classList.remove('W_BrandSiteNav--search-open')
     toggle.setAttribute('aria-expanded', 'false')
@@ -191,59 +350,133 @@ export function initializeBrandSearch() {
     if (restoreFocus) toggle.focus()
   }
 
-  toggle.addEventListener('click', openSearch)
+  function navigate(url) {
+    closeSearch(false)
+    window.location.assign(url)
+  }
 
-  close.addEventListener('click', () => closeSearch())
+  function renderResults(results, query) {
+    clearResults()
 
-  input.addEventListener('input', () => {
-    searchRun += 1
-    status.textContent = ''
-  })
-
-  form.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      event.preventDefault()
-      closeSearch()
-    }
-  })
-
-  document.addEventListener('pointerdown', (event) => {
-    if (!form.hidden && !nav.contains(event.target)) {
-      closeSearch(false)
-    }
-  })
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault()
-
-    const query = normalize(input.value)
-    const run = ++searchRun
-
-    if (!query) {
-      input.focus()
+    if (!results.length) {
+      showMessage('Ничего не найдено')
       return
     }
 
-    status.textContent = 'Ищем…'
+    dropdown.hidden = false
+
+    results.forEach((result) => {
+      const item = document.createElement('li')
+      const link = document.createElement('a')
+
+      link.className = 'A_BrandSearchResult'
+      link.href = result.url
+
+      const title = document.createElement('span')
+
+      highlight(title, result.title, query)
+      link.append(title)
+
+      if (result.context) {
+        const context = document.createElement('span')
+
+        context.className = 'A_BrandSearchResultContext'
+
+        highlight(context, result.context, query)
+        link.append(context)
+      }
+
+      if (result.excerpt) {
+        const description = document.createElement('span')
+
+        description.className = 'A_BrandSearchResultContext'
+
+        highlight(description, excerpt(result.excerpt, query), query)
+
+        link.append(description)
+      }
+
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+          return
+        }
+
+        event.preventDefault()
+        navigate(result.url)
+      })
+
+      item.append(link)
+      list.append(item)
+    })
+  }
+
+  async function updateResults(submit = false) {
+    const query = normalize(input.value)
+    const run = ++searchRun
+
+    clearResults()
+
+    if (!query) return
+
+    showMessage('Ищем…')
+
     indexPromise ||= loadSections()
 
     const index = await indexPromise
 
     if (run !== searchRun || form.hidden) return
 
-    const best = index
-      .map((section) => ({
-        section,
-        score: relevance(section, query)
-      }))
-      .sort((a, b) => b.score - a.score)[0]
+    const results = findResults(index, query)
 
-    if (!best || !best.score) {
-      status.textContent = 'Ничего не найдено'
-      input.focus()
+    if (submit && results.length) {
+      navigate(results[0].url)
       return
     }
 
-    window.location.assign(best.section.url)
+    renderResults(results, query)
+  }
+
+  toggle.addEventListener('click', openSearch)
+
+  close.addEventListener('click', () => closeSearch())
+
+  input.addEventListener('input', () => updateResults())
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    updateResults(true)
+  })
+
+  form.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      closeSearch()
+      return
+    }
+
+    if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return
+
+    const links = Array.from(list.querySelectorAll('a'))
+
+    if (!links.length) return
+
+    event.preventDefault()
+
+    const current = links.indexOf(document.activeElement)
+
+    const next =
+      event.key === 'ArrowDown'
+        ? (current + 1) % links.length
+        : current <= 0
+          ? links.length - 1
+          : current - 1
+
+    links[next].focus()
+  })
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!form.hidden && !nav.contains(event.target)) {
+      closeSearch(false)
+    }
   })
 }

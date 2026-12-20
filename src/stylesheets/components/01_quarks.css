@@ -80,3 +80,9 @@
   flex-shrink: 0;
   object-fit: contain;
 }
+
+.Q_BrandSearchMatch {
+  background: transparent;
+  color: var(--color-text-accent-active);
+  font-weight: inherit;
+}

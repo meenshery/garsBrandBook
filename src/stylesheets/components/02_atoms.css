@@ -248,12 +248,31 @@
 }
 
 .A_BrandSearchStatus {
-  position: absolute;
-  top: calc(100% + var(--space-2));
-  right: 0;
-  left: 0;
-  padding: 0 var(--space-20);
+  margin: 0;
+  padding: var(--space-2) var(--space-12);
+
+  color: var(--color-text-secondary);
+
+  font: 400 var(--font-size-text) / var(--line-height-text) var(--font-ui);
+}
+
+.A_BrandSearchResult {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-2) var(--space-12);
+  border-radius: var(--radius-8);
   color: var(--color-text-primary);
+  font: 400 var(--font-size-text) / var(--line-height-text) var(--font-ui);
+}
+
+.A_BrandSearchResult:hover,
+.A_BrandSearchResult:focus-visible {
+  background: var(--color-background-card-active);
+}
+
+.A_BrandSearchResultContext {
+  color: var(--color-text-secondary);
+
   font: 400 var(--font-size-adds) / var(--line-height-adds) var(--font-ui);
-  pointer-events: none;
 }

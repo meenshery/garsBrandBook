@@ -41,3 +41,7 @@ img {
   outline: 2px solid var(--color-text-accent-active);
   outline-offset: 4px;
 }
+
+[data-brand-search-anchor] {
+  scroll-margin-top: var(--space-120);
+}

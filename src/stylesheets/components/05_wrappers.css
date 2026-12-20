@@ -158,3 +158,21 @@
 .W_BrandSearchForm[hidden] {
   display: none;
 }
+
+.W_BrandSearchDropdown {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  left: 0;
+  z-index: 1;
+  max-height: min(360px, 60vh);
+  overflow-y: auto;
+  padding: var(--space-2);
+  border-radius: var(--radius-20);
+  background: var(--color-background-card-default);
+  scrollbar-width: thin;
+}
+
+.W_BrandSearchDropdown[hidden] {
+  display: none;
+}

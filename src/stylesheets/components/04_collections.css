@@ -98,3 +98,12 @@
   max-width: 100%;
   flex-shrink: 0;
 }
+
+.C_BrandSearchResults {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
