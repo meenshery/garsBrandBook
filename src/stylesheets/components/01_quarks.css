@@ -216,3 +216,18 @@
   pointer-events: none;
   user-select: none;
 }
+
+/* Merch */
+
+.Q_BrandMerchImage {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 352 / 200;
+  object-fit: cover;
+  border-radius: var(--radius-20);
+}
+
+.Q_BrandMerchImage--wide {
+  grid-column: 1 / -1;
+}

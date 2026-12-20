@@ -43,7 +43,8 @@ const sections = [
   {
     slug: 'merch',
     title: 'Мерч',
-    icon: 'eye'
+    icon: 'eye',
+    content: true
   }
 ]
 

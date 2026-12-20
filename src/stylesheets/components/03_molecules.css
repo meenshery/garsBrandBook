@@ -74,3 +74,9 @@
 .M_BrandDefinition--animation {
   row-gap: var(--space-32);
 }
+
+/* Merch */
+
+.M_BrandDefinition--merch {
+  row-gap: var(--space-32);
+}
