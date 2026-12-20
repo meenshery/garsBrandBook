@@ -349,7 +349,6 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-
 /* Small phones */
 
 @media (max-width: 359px) {
@@ -377,5 +376,34 @@
   .W_LinkToSocialNetworks {
     font-size: 12px;
     line-height: 16px;
+  }
+}
+
+/* Animation */
+
+@media (max-width: 760px) {
+  .W_BrandPageContent--animation {
+    padding-bottom: var(--space-40);
+  }
+
+  .M_BrandDefinition--animation {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-12);
+    padding-block: var(--space-20) var(--space-40);
+  }
+
+  .C_BrandAnimationVideos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-12);
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+
+  .Q_BrandAnimationVideo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 352 / 200;
+    object-fit: cover;
+    border-radius: var(--radius-20);
   }
 }

@@ -32,17 +32,13 @@ const sections = [
   {
     slug: 'animation',
     title: 'Анимация',
-    icon: 'thunder'
+    icon: 'thunder',
+    content: true
   },
   {
     slug: 'motion',
     title: 'Моушн',
     icon: 'search'
-  },
-  {
-    slug: 'effects',
-    title: 'Эффекты',
-    icon: 'heart'
   },
   {
     slug: 'merch',
@@ -115,6 +111,13 @@ module.exports = {
         type: 'asset/resource',
         generator: {
           filename: 'policy/[name][ext]'
+        }
+      },
+      {
+        test: /\.webm$/i,
+        type: 'asset/resource',
+        generator: {
+          filename: 'videos/[hash][ext][query]'
         }
       }
     ]

@@ -4,7 +4,7 @@ const context = require.context(
   /\.(webp|avif|png|jpe?g)$/i
 )
 
-const covers = context.keys().map((key) => context(key))
+export const covers = context.keys().map((key) => context(key))
 
 function shuffle(items) {
   const result = [...items]

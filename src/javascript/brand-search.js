@@ -30,11 +30,6 @@ const sections = [
     keywords: 'motion движение ролики видео'
   },
   {
-    slug: 'effects',
-    title: 'Эффекты',
-    keywords: 'эффект свечение градиент стекло blur glass'
-  },
-  {
     slug: 'merch',
     title: 'Мерч',
     keywords: 'мерчандайз одежда сувениры футболка стикеры'

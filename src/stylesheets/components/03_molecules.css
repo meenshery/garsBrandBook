@@ -68,3 +68,9 @@
   flex-direction: column;
   align-items: flex-start;
 }
+
+/* Animation */
+
+.M_BrandDefinition--animation {
+  row-gap: var(--space-32);
+}

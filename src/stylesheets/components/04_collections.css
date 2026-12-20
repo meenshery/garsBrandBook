@@ -120,3 +120,15 @@
   padding: 0;
   list-style: none;
 }
+
+/* Animation */
+
+.C_BrandAnimationVideos {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-20);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
