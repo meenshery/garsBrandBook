@@ -133,6 +133,10 @@
   margin: 0;
 }
 
+.C_BrandAnimationVideos--motion {
+  row-gap: var(--space-32);
+}
+
 /* Merch */
 
 .C_BrandMerchImages {

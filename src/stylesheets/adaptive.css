@@ -463,4 +463,15 @@
     gap: var(--space-20) var(--space-12);
     margin-top: var(--space-2);
   }
+
+  /* Motion */
+
+  .W_BrandPageContent--motion {
+    padding-bottom: var(--space-40);
+  }
+
+  .C_BrandAnimationVideos--motion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-20) var(--space-12);
+  }
 }

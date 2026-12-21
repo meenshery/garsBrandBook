@@ -38,7 +38,8 @@ const sections = [
   {
     slug: 'motion',
     title: 'Моушн',
-    icon: 'search'
+    icon: 'search',
+    content: true
   },
   {
     slug: 'merch',
